@@ -25,7 +25,7 @@ wait_for = "1>"
 timeout_ms = 10000
 
 [[step]]
-send = ["text:export HOME=/home/noah PATH=/home/noah/.cargo/bin:/usr/bin:/bin", "enter"]
+send = ["text:# sandbox PATH and HOME come from [session.env] only", "enter"]
 
 [[step]]
 wait_for = "2>"

@@ -31,7 +31,7 @@ mark = "c01"
 mark = "c02"
 
 [[step]]
-send = ["text:unset LAMBDA_HEAVY_SLOT; export HOME=/home/noah PATH=/home/noah/.local/bin:/home/noah/.cargo/bin:/usr/bin:/bin; cd courses/paiml-show/show/2026-11-23/demo", "enter"]
+send = ["text:# sandbox PATH and HOME come from [session.env] only", "enter"]
 
 [[step]]
 wait_for = "2>"

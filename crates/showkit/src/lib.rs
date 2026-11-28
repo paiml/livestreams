@@ -92,6 +92,16 @@ fn range(m: &BTreeMap<String, String>, key: &str, lo: f64, hi: f64, out: &mut Ve
     }
 }
 
+/// The numeric bounds of the show shapes: (fact key, min, max). `shapes/show.shacl.ttl` must state
+/// exactly these (checked by `tests/gate_red.rs`).
+pub const BOUNDS: &[(&str, f64, f64)] = &[
+    ("duration_s", 60.0, 3600.0),
+    ("loudness_lufs", -24.0, -12.0),
+    ("true_peak_dbfs", -60.0, -1.0),
+    ("max_black_run_s", 0.0, 0.5),
+    ("refusal_text", 0.0, 0.0),
+];
+
 /// Every failed shape rule for these facts; empty means the show passes.
 #[must_use]
 pub fn check(m: &BTreeMap<String, String>) -> Vec<String> {
@@ -99,10 +109,9 @@ pub fn check(m: &BTreeMap<String, String>) -> Vec<String> {
     if m.get("title").is_none_or(|t| t.trim().is_empty()) {
         out.push("title: not set".to_string());
     }
-    range(m, "duration_s", 60.0, 3600.0, &mut out);
-    range(m, "loudness_lufs", -24.0, -12.0, &mut out);
-    range(m, "true_peak_dbfs", -60.0, -1.0, &mut out);
-    range(m, "max_black_run_s", 0.0, 0.5, &mut out);
+    for (key, lo, hi) in BOUNDS.iter().filter(|(k, _, _)| *k != "refusal_text") {
+        range(m, key, *lo, *hi, &mut out);
+    }
     match m.get("refusal_text").map(|v| v.parse::<i64>()) {
         Some(Ok(0)) => {}
         Some(Ok(v)) => out.push(format!("refusal_text: {v} outside 0..0")),
